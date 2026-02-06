@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Roroo ❤️</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 360px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      animation: fadeIn 1.2s ease-in-out;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+      margin-right: 10px;
+    }
+
+    .no {
+      background: #ccc;
+      color: #333;
+      position: absolute;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes-message {
+      display: none;
+      font-size: 22px;
+      color: #ff4d6d;
+      margin-top: 20px;
+    }
+
+    .music-btn {
+      margin-top: 20px;
+      background: #ff8fa3;
+      color: white;
+    }
+
+    iframe {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Roroo ❤️</h1>
+
+    <p>
+      I’ve been meaning to ask you something…<br/><br/>
+      Will you be my Valentine? 🌹
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn" onmouseover="moveNo()">No 🙈</button>
+    </div>
+
+    <div class="yes-message" id="yesMessage">
+      Yayyyy 🥰❤️<br/>
+      I Love you.
+    </div>
+
+    <button class="music-btn" onclick="playMusic()">Play our song 🎶</button>
+
+    <!-- YouTube Embed -->
+    <iframe id="music"
+      src="https://www.youtube.com/embed/9PBZy9j3H3w?enablejsapi=1"
+      allow="autoplay">
+    </iframe>
+  </div>
+
+  <script>
+    function sayYes() {
+      document.getElementById("yesMessage").style.display = "block";
+    }
+
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function playMusic() {
+      const iframe = document.getElementById("music");
+      iframe.style.display = "block";
+      iframe.src += "&autoplay=1";
+    }
+  </script>
+
+</body>
+</html>
